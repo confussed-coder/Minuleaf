@@ -41,6 +41,28 @@ Minuleaf counts time while the selected app or site is in the foreground and the
 
 Browser and YouTube updates can change what Android exposes to the service. If detection fails, the site or Shorts rule cannot block access. A separate limit on the browser itself still applies. Background playback and picture-in-picture are outside the foreground timer.
 
+## Frequently asked questions
+
+### Is Minuleaf a free alternative to AppBlock on Android?
+
+Yes, if you want to limit time in distracting apps and pause those limits when needed. Minuleaf is open source and all features are free. Website blocking is experimental and needs a visible address bar in Chrome or Brave.
+
+### How do I limit TikTok to 10 minutes per hour?
+
+With protection on, tap **Add limit** → **App** → **TikTok**. Set **Hourly limit** to 10 minutes and tap **Save**. You can split those minutes across several visits. If you run out at 2:25 PM, you can open TikTok again at 3:00 PM, provided you still have time left for the day.
+
+### Can I block YouTube Shorts and still watch regular videos?
+
+Choose **Add limit** → **App** → **YouTube** → **Block Shorts entirely** → **Save**. To give Shorts a time limit instead, choose **Shorts only**. Switching modes resets the counters for that YouTube rule. Detection is experimental and may miss some Shorts players, even in supported versions of the official YouTube app (20.x and 21.x).
+
+### How do I combine hourly and daily limits?
+
+Turn on **Hourly limit** and **Daily limit** for the same app, then tap **Save**. For example, set 40 minutes per hour and two hours per day. If you’ve already used 1 hour 50 minutes when a new hour starts, you have just 10 minutes left. Once you reach two hours, access returns at local midnight.
+
+### How can I track screen time without a subscription?
+
+Enable the accessibility service, add limits for the apps or sites you want to track, then open **Statistics**. Choose **Day**, **Week** or **Month** to see recorded usage. Time during a pause still appears here. The time-saved estimate needs at least three complete, comparable days.
+
 ## What “time saved” means
 
 Minuleaf looks at the previous seven days and averages your use across days with complete data for the same apps and sites. It needs **at least three such days** to make a comparison. Today’s comparison uses the same part of each previous day, through the last full minute. For example, 75 minutes today against a usual 120 minutes gives an estimated 45 minutes saved.
