@@ -1,0 +1,26 @@
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<resources>
+    <string name="service_description">Minuleaf определяет активное приложение и для выбранных правил проверяет адресную строку Chrome или Brave и элементы плеера YouTube Shorts. Служба может показать экран блокировки и выполнить «Назад» или «Домой». Лимиты и суммарный расход остаются на телефоне. Службу можно отключить в любой момент.</string>
+    <string name="tab_home">Главная</string>
+    <string name="tab_statistics">Статистика</string>
+    <string name="tab_settings">Настройки</string>
+    <string name="appearance">Оформление</string>
+    <string name="language">Язык</string>
+    <string name="option_system">Как в системе</string>
+    <string name="option_light">Светлая</string>
+    <string name="option_dark">Тёмная</string>
+    <string name="delete_title">Удалить лимит?</string>
+    <string name="delete_body">Лимиты для «%1$s» и счётчики за час и сутки будут удалены. Прошлая статистика сохранится.</string>
+    <string name="delete_confirm">Удалить</string>
+    <string name="delete_cancel">Отмена</string>
+    <string name="startup_xiaomi">Проверьте вручную в настройках MIUI или HyperOS</string>
+    <string name="startup_other">Зависит от устройства. Проверьте настройки приложения</string>
+    <string name="battery_restricted">Android ограничивает работу в фоне</string>
+    <string name="battery_excluded">Есть исключение из оптимизации Android</string>
+    <string name="battery_normal">Нет исключения из оптимизации Android</string>
+    <string name="youtube_missing">YouTube не найден</string>
+    <string name="youtube_experimental">YouTube %1$s · распознавание Shorts экспериментальное</string>
+    <string name="youtube_unsupported">YouTube %1$s · версия для Shorts не поддерживается</string>
+    <string name="diagnostic_summary">%1$s. Для распознавания сайтов нужен видимый адрес в Chrome или Brave. Приватный режим не проверен.</string>
+    <string name="manual_settings">Откройте настройки Android вручную</string>
+</resources>

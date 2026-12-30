@@ -1,0 +1,31 @@
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<resources>
+    <string name="service_description">Minuleaf identifies the foreground app and, for selected rules, checks the address bar in Chrome or Brave and the YouTube Shorts player controls. It can show a blocking screen, go back or return home. Limits and aggregate usage stay on this device. You can turn the service off at any time.</string>
+    <string name="tab_home">Home</string>
+    <string name="tab_statistics">Statistics</string>
+    <string name="tab_settings">Settings</string>
+    <string name="appearance">Appearance</string>
+    <string name="language">Language</string>
+    <string name="option_system">System</string>
+    <string name="option_light">Light</string>
+    <string name="option_dark">Dark</string>
+    <string name="language_ru" translatable="false">Русский</string>
+    <string name="language_en" translatable="false">English</string>
+    <string name="version_name" translatable="false">Minuleaf %1$s</string>
+    <string name="brand_youtube" translatable="false">YouTube</string>
+    <string name="brand_shorts" translatable="false">YouTube Shorts</string>
+    <string name="delete_title">Delete limit?</string>
+    <string name="delete_body">This removes the limits for %1$s and their hourly and daily counters. Your past statistics will be kept.</string>
+    <string name="delete_confirm">Delete</string>
+    <string name="delete_cancel">Cancel</string>
+    <string name="startup_xiaomi">Check manually in MIUI or HyperOS settings</string>
+    <string name="startup_other">Varies by device. Check app settings</string>
+    <string name="battery_restricted">Android restricts background activity</string>
+    <string name="battery_excluded">Exempt from Android battery optimization</string>
+    <string name="battery_normal">Android battery optimization may apply</string>
+    <string name="youtube_missing">YouTube not found</string>
+    <string name="youtube_experimental">YouTube %1$s · Shorts detection is experimental</string>
+    <string name="youtube_unsupported">YouTube %1$s · Shorts detection unavailable for this version</string>
+    <string name="diagnostic_summary">%1$s. Site detection requires a visible address in Chrome or Brave. Private browsing has not been verified.</string>
+    <string name="manual_settings">Open Android settings manually</string>
+</resources>

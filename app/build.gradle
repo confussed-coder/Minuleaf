@@ -1,0 +1,68 @@
+// SPDX-License-Identifier: GPL-3.0-only
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+    id 'org.jetbrains.kotlin.plugin.compose'
+}
+
+// On Windows, Gradle's forked JDK 17 test worker can lose non-ASCII classpath
+// entries. Keep local build files out of the synced source tree in that case.
+if (System.getenv('LOCALAPPDATA') && projectDir.path.find(/[^\x00-\x7f]/)) {
+    def key = Integer.toHexString(projectDir.path.hashCode())
+    layout.buildDirectory.set(new File(System.getenv('LOCALAPPDATA'), "HourleafTools/build-${key}"))
+}
+
+def licenseDir = layout.buildDirectory.dir('generated/hourleaf-licenses')
+def copyLicenseFiles = tasks.register('copyLicenseFiles', Sync) {
+    from(rootProject.projectDir) {
+        include 'LICENSE', 'NOTICE', 'THIRD_PARTY_NOTICES.md', 'licenses/**'
+    }
+    into licenseDir
+}
+tasks.named('preBuild').configure { dependsOn(copyLicenseFiles) }
+
+android {
+    sourceSets.main.assets.srcDir(licenseDir)
+    buildTypes {
+        release {
+            debuggable false
+            minifyEnabled false
+        }
+    }
+    namespace 'app.hourleaf'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'app.hourleaf'
+        minSdk 26
+        targetSdk 35
+        versionCode 2
+        versionName '0.2.0'
+    }
+    // The preview has its own application ID and sources. It never writes to the
+    // installed app and does not participate in the ordinary debug build.
+    if (providers.gradleProperty('statisticsPreview').isPresent()) {
+        buildTypes.debug.applicationIdSuffix '.preview'
+        sourceSets.debug.java.srcDir 'src/preview/java'
+        sourceSets.debug.manifest.srcFile 'src/preview/AndroidManifest.xml'
+    }
+    buildFeatures { compose true; buildConfig true }
+    bundle { language { enableSplit = false } }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    kotlinOptions { jvmTarget = '17' }
+}
+
+dependencies {
+    implementation platform('androidx.compose:compose-bom:2025.05.01')
+    implementation 'androidx.activity:activity-compose:1.10.1'
+    implementation 'androidx.compose.ui:ui'
+    implementation 'androidx.compose.foundation:foundation'
+    implementation 'androidx.compose.material3:material3'
+    implementation 'androidx.compose.material:material-icons-core'
+    implementation 'androidx.lifecycle:lifecycle-runtime-ktx:2.9.0'
+    implementation 'androidx.lifecycle:lifecycle-viewmodel-ktx:2.9.0'
+    implementation 'androidx.core:core-ktx:1.16.0'
+    testImplementation 'junit:junit:4.13.2'
+}

@@ -1,0 +1,15 @@
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<resources>
+    <string name="app_name" translatable="false">Minuleaf</string>
+    <color name="evergreen">#005638</color>
+    <style name="HourleafTheme" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:windowBackground">@color/window_background</item>
+        <item name="android:colorAccent">@color/evergreen</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+    <style name="BlockTheme" parent="HourleafTheme">
+        <item name="android:windowBackground">#00452F</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>
